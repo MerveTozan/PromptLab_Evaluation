@@ -4,3 +4,10 @@
 __pycache__/
 .venv/
 .DS_Store
+
+# Yerel kurulum ve test dosyalari
+fix_connection.py
+README_V4.txt
+README_V4_1.txt
+outputs/**/reviewer_pack/README.txt
+outputs/**/reviewer_pack/rating_sheet_template.csv

@@ -1,0 +1,9 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><body style="margin:0"><script>
+const send=(type,extra={})=>window.parent.postMessage({isStreamlitMessage:true,type,...extra},'*');
+let lastRequest=null;
+function respond(request){
+ try {const key='promptlab.browser.v4'; let id=localStorage.getItem(key); if(!id||!/^[a-f0-9]{64}$/.test(id)){id=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem(key,id);} if(localStorage.getItem(key)!==id)throw Error('storage');send('streamlit:setComponentValue',{value:{id,request},dataType:'json'});} catch(e){send('streamlit:setComponentValue',{value:{error:true,request},dataType:'json'});} send('streamlit:setFrameHeight',{height:0});
+}
+window.addEventListener('message',e=>{if(e.source!==window.parent||e.data?.type!=='streamlit:render')return; const request=e.data.args?.request||'initial'; if(request===lastRequest)return;lastRequest=request;respond(request);});
+send('streamlit:componentReady',{apiVersion:1});send('streamlit:setFrameHeight',{height:0});
+</script></body></html>
