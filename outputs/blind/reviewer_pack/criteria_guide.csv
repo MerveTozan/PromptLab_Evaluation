@@ -1,0 +1,31 @@
+﻿scenario_id,criterion_id,criterion_type,criterion_tr
+S01,C1,core,Göl bulunuyor.
+S01,C2,core,Dağlar gölün çevresinde görülüyor.
+S01,C3,detail,Gün doğumu ışığı veya ufukta doğan güneş görülüyor.
+S01,C4,detail,Kıyıda çam ağaçları görülüyor.
+S01,C5,detail,Dağların sudaki yansıması görülüyor.
+S02,C1,core,Orman görülüyor.
+S02,C2,core,"Sonbaharı belirten sarı, turuncu veya kızıl yapraklar görülüyor."
+S02,C3,detail,Kıvrımlı toprak patika görülüyor.
+S02,C4,detail,Ağaçların arasında hafif sis görülüyor.
+S02,C5,detail,Patikanın üzerinde dökülmüş yapraklar görülüyor.
+S03,C1,core,Şehir sokağı görülüyor.
+S03,C2,core,Düşen yağmur damlaları veya çizgileri görülüyor.
+S03,C3,detail,Kırmızı şemsiye görülüyor.
+S03,C4,detail,Aydınlatılmış dükkân vitrinleri görülüyor.
+S03,C5,detail,Yoldaki su birikintilerinde yansımalar görülüyor.
+S04,C1,core,Masanın üzerinde kahve fincanı görülüyor; kahve görünür veya ayırt edilebilir.
+S04,C2,core,Masanın üzerinde kitap görülüyor.
+S04,C3,detail,Kitap açık durumda.
+S04,C4,detail,Masanın yüzeyi ahşap görünüyor.
+S04,C5,detail,Fincandan yükselen buhar görülüyor.
+S05,C1,core,Ejderha görülüyor ve havada uçuyor.
+S05,C2,core,Ejderhanın altında bir kale görülüyor.
+S05,C3,detail,Ejderhanın kanatları kırmızı.
+S05,C4,detail,Kalenin yuvarlak kuleleri görülüyor.
+S05,C5,detail,Gökyüzünde dolunay görülüyor.
+S06,C1,core,Kale görülüyor.
+S06,C2,core,Kale bulut tabakasının üzerinde konumlanıyor.
+S06,C3,detail,Kalenin çatıları mavi.
+S06,C4,detail,Kaleye doğru uzanan taş köprü görülüyor.
+S06,C5,detail,Altın tonlu gün batımı ışığı görülüyor.
