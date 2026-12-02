@@ -1,0 +1,21 @@
+﻿scenario_id,criterion_id,criterion_tr
+S01,C1,Göl bulunuyor.
+S01,C2,Dağlar gölün çevresinde görülüyor.
+S01,C3,Gün doğumu ışığı veya ufukta doğan güneş görülüyor.
+S01,C4,Kıyıda çam ağaçları görülüyor.
+S01,C5,Dağların sudaki yansıması görülüyor.
+S02,C1,Orman görülüyor.
+S02,C2,"Sonbaharı belirten sarı, turuncu veya kızıl yapraklar görülüyor."
+S02,C3,Kıvrımlı toprak patika görülüyor.
+S02,C4,Ağaçların arasında hafif sis görülüyor.
+S02,C5,Patikanın üzerinde dökülmüş yapraklar görülüyor.
+S03,C1,Şehir sokağı görülüyor.
+S03,C2,Düşen yağmur damlaları veya çizgileri görülüyor.
+S03,C3,Kırmızı şemsiye görülüyor.
+S03,C4,Aydınlatılmış dükkân vitrinleri görülüyor.
+S03,C5,Yoldaki su birikintilerinde yansımalar görülüyor.
+S04,C1,Masanın üzerinde kahve fincanı görülüyor; kahve görünür veya ayırt edilebilir.
+S04,C2,Masanın üzerinde kitap görülüyor.
+S04,C3,Kitap açık durumda.
+S04,C4,Masanın yüzeyi ahşap görünüyor.
+S04,C5,Fincandan yükselen buhar görülüyor.

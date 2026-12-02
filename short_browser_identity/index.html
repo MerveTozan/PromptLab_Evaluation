@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>PromptLab</title></head><body>
+<script>
+(() => {
+  const key = 'promptlab-short-v4:participant';
+  const send = (type, fields = {}) => window.parent.postMessage({isStreamlitMessage: true, type, ...fields}, '*');
+  function makeUuid() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    const b = crypto.getRandomValues(new Uint8Array(16));
+    b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+    return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+  }
+  let value;
+  try {
+    value = localStorage.getItem(key);
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value || '')) {
+      value = makeUuid(); localStorage.setItem(key, value);
+    }
+  } catch (_) { value = 'storage_unavailable'; }
+  let sent = false;
+  window.addEventListener('message', event => {
+    if (event.source !== window.parent || event.data?.type !== 'streamlit:render') return;
+    send('streamlit:setFrameHeight', {height: 0});
+    if (!sent) { sent = true; send('streamlit:setComponentValue', {value, dataType: 'json'}); }
+  });
+  send('streamlit:componentReady', {apiVersion: 1});
+})();
+</script></body></html>
