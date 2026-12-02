@@ -301,6 +301,30 @@ STYLE = """
 .pl-spark{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--c);opacity:0;animation:pl-fire 1.5s ease-out var(--delay) 2 both;}
 @keyframes pl-fire{0%{transform:translate(0,0) scale(.4);opacity:0;} 14%{opacity:1;} 65%{opacity:1;} 100%{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0;}}
 @media(prefers-reduced-motion:reduce){.pl-fireworks{display:none;}}
+
+.pl-fast-image {
+    max-width: 550px;
+    margin: 0 auto 10px;
+    text-align: center;
+}
+
+.pl-fast-image img {
+    display: block;
+    width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+    border-radius: 22px;
+    border: 4px solid #ffffff;
+    box-shadow: 0 14px 32px rgba(47,67,94,.14);
+}
+
+@media(max-width:650px) {
+    .pl-fast-image img {
+        max-height: 330px;
+        border-radius: 18px;
+    }
+}
+
 </style>
 """
 
@@ -398,7 +422,23 @@ def app():
     bid, scenario = selected["blind_id"], selected["scenario_id"]
     answer = responses.get(bid, {})
     st.markdown(f'<div class="pl-status"><span class="strong">🖼️ Görsel {index+1}/{total}</span><span>✅ {counts[group]}/{total} tamamlandı</span></div>', unsafe_allow_html=True)
-    st.image(str(paths[bid]), width="stretch")
+    static_dir = ROOT / "static" / "short_v42" / group
+    webp = static_dir / f"{bid}.webp"
+    png = static_dir / f"{bid}.png"
+
+    asset = webp if webp.is_file() else png
+
+    if asset.is_file():
+        url = f"app/static/short_v42/{group}/{asset.name}"
+        st.markdown(
+            f'<div class="pl-fast-image">'
+            f'<img src="{html.escape(url, quote=True)}" '
+            f'alt="Degerlendirme gorseli">'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+    else:
+        st.image(str(paths[bid]), width="stretch")
     st.markdown('<div class="pl-steps">' + ''.join(f'<span class="pl-dot {"done" if i < step else "current" if i == step else ""}"></span>' for i in range(6)) + '</div>', unsafe_allow_html=True)
 
     def advance():
