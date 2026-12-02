@@ -118,6 +118,11 @@ def load_pack(experiment_key: str):
     return assignments, criteria, paths
 
 
+@st.cache_data(show_spinner=False, max_entries=2)
+def load_pack_cached(experiment_key):
+    return load_pack(experiment_key)
+
+
 def is_complete(answer: dict) -> bool:
     return all(answer.get(k) in (0, 1) for k in CRITERION_FIELDS) and answer.get("visual_quality") in (1, 2, 3, 4, 5)
 
@@ -139,9 +144,23 @@ def database_url():
     return url
 
 
+@st.cache_resource(show_spinner=False)
+def get_connection_pool():
+    from psycopg_pool import ConnectionPool
+
+    return ConnectionPool(
+        conninfo=database_url(),
+        kwargs={"connect_timeout": 8},
+        min_size=1,
+        max_size=5,
+        timeout=12,
+        max_idle=120,
+        open=True
+    )
+
+
 def connect():
-    import psycopg
-    return psycopg.connect(database_url(), connect_timeout=8)
+    return get_connection_pool().connection()
 
 
 def load_responses(participant):
@@ -319,7 +338,7 @@ def app():
         st.stop()
 
     try:
-        packs = {group: load_pack(group) for group in EXPERIMENTS}
+        packs = {group: load_pack_cached(group) for group in EXPERIMENTS}
     except (OSError, ValueError, KeyError):
         st.error("Görseller şu anda yüklenemedi. Lütfen araştırmacıya bildir.")
         st.stop()
